@@ -6,8 +6,9 @@ class User:
     def get_user_info(self):
         return {'username': self.username, 'email': self.email}
 
-    def set_email(self, new_email):
+    def update_email(self, new_email):
         self.email = new_email
+        # Logic to save to database would be added here
 
-    def __repr__(self):
-        return f"User(username={self.username}, email={self.email})"
+    def __str__(self):
+        return f'User(username={self.username}, email={self.email})'
