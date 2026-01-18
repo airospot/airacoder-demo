@@ -1,14 +1,16 @@
-class User:
-    def __init__(self, user_id, email):
-        self.user_id = user_id
-        self.email = email
+from sqlalchemy import Column, Integer, String, DateTime, func
+from sqlalchemy.ext.declarative import declarative_base
 
-    def get_user_info(self):
-        return {'user_id': self.user_id, 'email': self.email}
+Base = declarative_base()
 
-    @classmethod
-    def from_dict(cls, data):
-        return cls(data['user_id'], data['email'])
+class User(Base):
+    __tablename__ = 'users'
 
-    def to_dict(self):
-        return {'user_id': self.user_id, 'email': self.email}
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    username = Column(String(50), unique=True, nullable=False)
+    email = Column(String(100), unique=True, nullable=False)
+    created_at = Column(DateTime, server_default=func.now())
+    updated_at = Column(DateTime, onupdate=func.now())
+
+    def __repr__(self):
+        return f'<User(id={self.id}, username={self.username}, email={self.email})>'
