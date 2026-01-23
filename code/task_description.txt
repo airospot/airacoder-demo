@@ -1,3 +1,1 @@
-Planning: {{planning.output}}
-
-Audit: {{audit_documentation.output}}
+Planning: Updated project scope and objectives. Audit: Documentation of code review and compliance checks.
