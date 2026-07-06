@@ -21,6 +21,10 @@ public class CampaignService {
                                    LocalDateTime startDate, LocalDateTime endDate) {
         // Bilinçli problem: Null check eksik
         // discountRate null olabilir ama kontrol edilmiyor
+        if (discountRate == null) {
+            logger.error("Discount rate cannot be null");
+            throw new IllegalArgumentException("Discount rate cannot be null");
+        }
         
         // Bilinçli problem: Kampanya çakışması kontrolü yok
         // Aynı tarihlerde başka kampanya var mı kontrol edilmiyor
@@ -51,7 +55,10 @@ public class CampaignService {
         
         // Bilinçli problem: Null check eksik
         // campaign null ise NullPointerException
-        
+        if (campaign == null) {
+            logger.error("Campaign not found for id: {}", campaignId);
+            throw new IllegalArgumentException("Campaign not found");
+        }
         logger.info("Triggering campaign: {}", campaign.getName());
         
         // SMS servisine çağrı yapılacak (sync chain - bilinçli problem)
